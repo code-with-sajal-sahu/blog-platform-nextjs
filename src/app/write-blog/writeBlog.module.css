@@ -61,3 +61,22 @@
   margin-top: 12px;
   color: var(--soft-text);
 }
+
+
+.content_input_box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.content_input {
+  width: 100%;
+  padding: 20px;
+  border: 1px solid var(--soft-text);
+  border-radius: 5px;
+}
+.content_input:focus-visible {
+  outline: none;
+}

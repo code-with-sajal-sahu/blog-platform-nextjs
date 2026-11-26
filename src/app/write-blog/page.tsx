@@ -9,19 +9,22 @@ import { useRouter } from "next/navigation";
 import PageLoader from "@/components/pageLoader/PageLoader";
 
 const WriteBlogPage = () => {
-  const {status} = useSession();
+  const { status } = useSession();
   const [open, setOpen] = useState(false);
   const [content, setContent] = useState<Block[]>([]);
+  const [title, setTitle] = useState("");
   const [saveMessage, setSaveMessage] = useState("");
   const router = useRouter();
 
+
   const handlePublish = () => {
     // Connect this structured document to the article API when persistence is added.
-    setSaveMessage(
-      content.length > 0
-        ? "Your article content is ready to save."
-        : "Add some content before publishing.",
-    );
+    // setSaveMessage(
+    //   content.length > 0
+    //     ? "Your article content is ready to save."
+    //     : "Add some content before publishing.",
+    // );
+    console.log({title, content})
   };
 
   useEffect(() => {
@@ -31,16 +34,24 @@ const WriteBlogPage = () => {
   }, [status, router]);
 
   if (status === "loading" || status === "unauthenticated") {
-    return <PageLoader/>;
+    return <PageLoader />;
   }
   return (
     <div className={styles.container}>
-      <input type="text" placeholder="Title" className={styles.input}/>
+      <input
+        type="text"
+        placeholder="Title"
+        className={styles.input}
+        name="title"
+        onChange={(e) => setTitle(e.target.value)}
+        value={title}
+      />
       <div className={styles.editor}>
-        <button className={styles.button} onClick={() => setOpen(!open)}>
+        <label className={styles.button} htmlFor="cover-img-field">
           <Image src="/plus.png" alt="" width={16} height={16} />
-        </button>
-        {open && (
+        </label>
+        <input id="cover-img-field" type="file" accept="image/*" hidden />
+        {/* {open && (
           <div className={styles.add}>
             <button className={styles.add_button}>
               <Image src="/image.png" alt="" width={16} height={16} />
@@ -52,13 +63,23 @@ const WriteBlogPage = () => {
               <Image src="/video.png" alt="" width={16} height={16} />
             </button>
           </div>
-        )}
+        )} */}
       </div>
-      <BlockNoteEditor onChange={setContent} className={styles.blocknote_editor} />
+      {/* <BlockNoteEditor
+        onChange={setContent}
+        className={styles.blocknote_editor}
+      /> */}
+      <div className={styles.content_input_box}>
+        <textarea className={styles.content_input}/>
+      </div>
       <button className={styles.publish_btn} onClick={handlePublish}>
         Publish
       </button>
-      {saveMessage && <p role="status" className={styles.save_message}>{saveMessage}</p>}
+      {saveMessage && (
+        <p role="status" className={styles.save_message}>
+          {saveMessage}
+        </p>
+      )}
     </div>
   );
 };
