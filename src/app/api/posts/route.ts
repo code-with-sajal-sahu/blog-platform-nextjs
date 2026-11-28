@@ -3,6 +3,8 @@ import { prisma } from "../../../../lib/prisma";
 import { Category, Prisma } from "@prisma/client";
 import { auth } from "../../../../auth";
 import { generateSlug } from "../../../../lib/utils";
+import { deleteImage, UploadError, uploadImage } from "@/services/cloudinary.service";
+
 export const GET = async (req: NextRequest) => {
   const searchParams = req.nextUrl.searchParams;
   const parsedPage = Number(searchParams.get("page"));
@@ -10,8 +12,8 @@ export const GET = async (req: NextRequest) => {
   const currentPage =
     Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const DATA_PER_PAGE = 10;
-  const query : Prisma.PostFindManyArgs = {
-    orderBy: {createdAt: "desc"},
+  const query: Prisma.PostFindManyArgs = {
+    orderBy: { createdAt: "desc" },
     take: DATA_PER_PAGE,
     skip: DATA_PER_PAGE * (currentPage - 1),
     include: { category: true, user: true },
@@ -36,7 +38,7 @@ export const GET = async (req: NextRequest) => {
       { status: 200 },
     );
   } catch (error) {
-    console.error("Post API Error:", error);
+    console.error("Get Blogs API Error:", error);
     return NextResponse.json(
       { message: "Something went wrong" },
       { status: 200 },
@@ -45,6 +47,7 @@ export const GET = async (req: NextRequest) => {
 };
 
 export const POST = auth(async (req) => {
+  let uploadedPublicId: string | undefined;
   try {
     if (!req.auth?.user?.email) {
       return NextResponse.json(
@@ -52,24 +55,40 @@ export const POST = auth(async (req) => {
         { status: 401 },
       );
     }
-    const { title, content, category, img } = await req.json();
-    if (!title || !content || !category) {
+    const formData = await req.formData();
+    const title = formData.get("title");
+    const content = formData.get("content");
+    const category = formData.get("category");
+    const file = formData.get("file");
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof content !== "string" ||
+      !content.trim() ||
+      typeof category !== "string" ||
+      !category.trim() ||
+      !(file instanceof File)
+    ) {
       return NextResponse.json(
         { message: "All fields are required" },
         { status: 400 },
       );
     }
-    if (
-      img &&
-      (typeof img !== "string" ||
-        img.length > 4_300_000 ||
-        !/^data:image\/(png|jpeg|gif|webp);base64,/.test(img))
-    ) {
+
+    const existingCatg = await prisma.category.findUnique({
+      where: { slug: category },
+      select: { slug: true },
+    });
+    if (!existingCatg) {
       return NextResponse.json(
-        { message: "The banner image must be PNG, JPG, GIF or WebP and under 3 MB." },
+        { message: "Invalid category" },
         { status: 400 },
       );
     }
+
+    const image = await uploadImage(file);
+    uploadedPublicId = image.public_id;
+
     const titleSlug = generateSlug(title);
     const resp = await prisma.post.create({
       data: {
@@ -78,19 +97,30 @@ export const POST = auth(async (req) => {
         categorySlug: category,
         userEmail: req.auth.user.email,
         slug: titleSlug,
-        img: typeof img === "string" ? img.trim() : "",
+        img: image.secure_url,
+        imgPublicId: image.public_id,
       },
     });
-    console.log("Blog add: ", resp)
     return NextResponse.json(
       {
-        message: "Comment added successfully",
-        comment: resp,
+        message: "Blog published successfully",
+        post: resp,
       },
       { status: 201 },
     );
   } catch (error) {
-    console.error("Post Blog Error: ", error);
+    console.error("Publish post error:", error);
+    // Cleanup uploaded image if post creation fails
+    if (uploadedPublicId) {
+      try {
+        await deleteImage(uploadedPublicId);
+      } catch (cleanupError) {
+        console.error("Cloudinary cleanup failed:", cleanupError);
+      }
+    }
+    if (error instanceof UploadError) {
+      return NextResponse.json({ message: error.message }, { status: 400 });
+    }
     return NextResponse.json(
       { error: "Something went wrong" },
       { status: 500 },

@@ -64,14 +64,16 @@ const WriteBlogPage = () => {
     setIsPublishing(true);
     setPublishError("");
     try {
+      const formData = new FormData();
+      formData.set("title", title.trim())
+      formData.set("content", content.trim())
+      formData.set("category", category)
+      if(bannerFile){
+        formData.set("file", bannerFile)
+      }
       const response = await fetch("/api/posts", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: title.trim(),
-          content: content.trim(),
-          category,
-        }),
+        body: formData
       });
       if (!response.ok) {
         const result = await response.json().catch(() => null);

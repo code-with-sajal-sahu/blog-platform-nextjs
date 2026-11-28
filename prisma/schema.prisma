@@ -75,17 +75,18 @@ model Category {
 }
 
 model Post {
-  id    String @id @default(cuid()) @map("_id")
-  slug  String @unique
-  title String
-  desc  String
-  img   String
-  views Int    @default(0)
+  id           String    @id @default(cuid()) @map("_id")
+  slug         String    @unique
+  title        String
+  desc         String
+  img          String
+  imgPublicId  String?
+  views        Int       @default(0)
   categorySlug String
-  category Category @relation(fields: [categorySlug], references: [slug])
-  userEmail String
-  user User @relation(fields: [userEmail], references: [email])
-  comments Comment[]
+  category     Category  @relation(fields: [categorySlug], references: [slug])
+  userEmail    String
+  user         User      @relation(fields: [userEmail], references: [email])
+  comments     Comment[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
