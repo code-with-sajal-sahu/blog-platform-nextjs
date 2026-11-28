@@ -11,7 +11,7 @@ const Card = ({data}: CardProps) => {
   return (
     <div className={styles.container}>
       <div className={styles.img_container}>
-        <Image src="/p1.jpeg" alt="Post Image" fill className={styles.image} />
+        <Image src={data.img || "/p1.jpeg"} alt={`${data.title} banner`} fill className={styles.image} unoptimized />
       </div>
       <div className={styles.text_container}>
         <Link href={`/blog/${data.slug}`}>

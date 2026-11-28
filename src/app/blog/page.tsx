@@ -22,9 +22,9 @@ const BlogContent = async ({ searchParams }: BlogContentProps) => {
 
   return (
     <>
-      {category && <h1 className={styles.catg_title}>{category} Blog</h1>}
+      <h1 className={styles.catg_title}>{category} Blogs</h1>
       <div className={styles.content_section}>
-        <CardList page={currentPage} category={category || undefined} />
+        <CardList page={currentPage} category={category || undefined} section="Main"/>
         <Menu />
       </div>
     </>

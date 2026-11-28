@@ -4,10 +4,13 @@ import Card from "../card/Card";
 import { Post } from "@/types/post";
 import { PostsResponse } from "@/types/api";
 import DataNotFound from "../dataNotFound/DataNotFound";
+import Link from "next/link";
 
 export interface PostListProps {
   page: number;
   category?: string | undefined;
+  pagination?: boolean;
+  section: "Home" | "Main"
 }
 
 const getData = async (
@@ -25,11 +28,13 @@ const getData = async (
   return { posts: data.posts, totalPages: data.totalPages };
 };
 
-const CardList = async ({ page, category }: PostListProps) => {
+const CardList = async ({ page, category, pagination = true, section }: PostListProps) => {
   const data = await getData(page, category);
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>Recent Posts</h1>
+      {section === "Home" && (
+        <h1 className={styles.title}>Recent Posts</h1>
+      )}
       {data.posts.length ? (
         <>
           <div className={styles.posts}>
@@ -37,7 +42,13 @@ const CardList = async ({ page, category }: PostListProps) => {
               <Card key={item.id} data={item} />
             ))}
           </div>
-          <Pagination currentPage={page} totalPages={data.totalPages} />
+          {pagination ? (
+            <Pagination currentPage={page} totalPages={data.totalPages} />
+          ) : (
+            <div className={styles.btn_container}>
+              <Link href="/blog" className={styles.btn_link}>View All Blogs</Link>
+            </div>
+          )}
         </>
       ) : (
         <DataNotFound customLable={`No posts available${category ? " by this category" : ""}`} />

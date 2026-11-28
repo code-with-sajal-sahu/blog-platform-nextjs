@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "../../../../lib/prisma";
-import { Category } from "@prisma/client";
+import { Category, Prisma } from "@prisma/client";
+import { auth } from "../../../../auth";
+import { generateSlug } from "../../../../lib/utils";
+import { deleteImage, UploadError, uploadImage } from "@/services/cloudinary.service";
 
 export const GET = async (req: NextRequest) => {
   const searchParams = req.nextUrl.searchParams;
@@ -8,11 +11,12 @@ export const GET = async (req: NextRequest) => {
   const catg = searchParams.get("category");
   const currentPage =
     Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
-  const DATA_PER_PAGE = 4;
-  const query = {
+  const DATA_PER_PAGE = 10;
+  const query: Prisma.PostFindManyArgs = {
+    orderBy: { createdAt: "desc" },
     take: DATA_PER_PAGE,
     skip: DATA_PER_PAGE * (currentPage - 1),
-    include: {category: true, user: true},
+    include: { category: true, user: true },
     where: {
       ...(!!catg && { categorySlug: catg }),
     },
@@ -34,10 +38,92 @@ export const GET = async (req: NextRequest) => {
       { status: 200 },
     );
   } catch (error) {
-    console.error("Post API Error:", error);
+    console.error("Get Blogs API Error:", error);
     return NextResponse.json(
       { message: "Something went wrong" },
       { status: 200 },
     );
   }
 };
+
+export const POST = auth(async (req) => {
+  let uploadedPublicId: string | undefined;
+  try {
+    if (!req.auth?.user?.email) {
+      return NextResponse.json(
+        { message: "Not authenticated" },
+        { status: 401 },
+      );
+    }
+    const formData = await req.formData();
+    const title = formData.get("title");
+    const content = formData.get("content");
+    const category = formData.get("category");
+    const file = formData.get("file");
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof content !== "string" ||
+      !content.trim() ||
+      typeof category !== "string" ||
+      !category.trim() ||
+      !(file instanceof File)
+    ) {
+      return NextResponse.json(
+        { message: "All fields are required" },
+        { status: 400 },
+      );
+    }
+
+    const existingCatg = await prisma.category.findUnique({
+      where: { slug: category },
+      select: { slug: true },
+    });
+    if (!existingCatg) {
+      return NextResponse.json(
+        { message: "Invalid category" },
+        { status: 400 },
+      );
+    }
+
+    const image = await uploadImage(file);
+    uploadedPublicId = image.public_id;
+
+    const titleSlug = generateSlug(title);
+    const resp = await prisma.post.create({
+      data: {
+        title,
+        desc: content,
+        categorySlug: category,
+        userEmail: req.auth.user.email,
+        slug: titleSlug,
+        img: image.secure_url,
+        imgPublicId: image.public_id,
+      },
+    });
+    return NextResponse.json(
+      {
+        message: "Blog published successfully",
+        post: resp,
+      },
+      { status: 201 },
+    );
+  } catch (error) {
+    console.error("Publish post error:", error);
+    // Cleanup uploaded image if post creation fails
+    if (uploadedPublicId) {
+      try {
+        await deleteImage(uploadedPublicId);
+      } catch (cleanupError) {
+        console.error("Cloudinary cleanup failed:", cleanupError);
+      }
+    }
+    if (error instanceof UploadError) {
+      return NextResponse.json({ message: error.message }, { status: 400 });
+    }
+    return NextResponse.json(
+      { error: "Something went wrong" },
+      { status: 500 },
+    );
+  }
+});
