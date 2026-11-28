@@ -28,9 +28,9 @@ const Footer = () => {
         <div className={styles.list}>
             <span className={styles.list_title}>Links</span>
             <Link href="/">Home</Link>
-            <Link href="/">Blog</Link>
-            <Link href="/">About</Link>
-            <Link href="/">Contact</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
         </div>
         <div className={styles.list}>
             <span className={styles.list_title}>Tags</span>

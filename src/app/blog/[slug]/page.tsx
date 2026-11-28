@@ -53,7 +53,7 @@ const BlogDetailContent = async ({ params }: BlogDetailContentProps) => {
         </div>
         {data.img && (
           <div className={styles.info_img}>
-            <Image src={data.img} alt="" fill className={styles.image} />
+            <Image src={data.img} alt={`${data.title} banner`} fill className={styles.image} unoptimized />
           </div>
         )}
       </div>
