@@ -33,54 +33,64 @@ const BlogDetailContent = async ({ params }: BlogDetailContentProps) => {
   const data = await getData(slug);
   return (
     <>
-      <div className={styles.info_section}>
-        <div className={styles.info_text}>
-          <h1 className={styles.blog_title}>{data.title}</h1>
-          <div className={styles.blog_meta}>
-            <div className={styles.author_img}>
+      <div className={styles.post_container}>
+        <div className={styles.info_section}>
+          {data.img && (
+            <div className={styles.info_img}>
               <Image
-                src={data.user.image || "/avatar-placeholder.jpg"}
-                alt=""
-                fill
-                className={styles.avatar}
+                src={data.img}
+                alt={`${data.title} banner`}
+                className={styles.image}
+                width={600}
+                height={450}
               />
             </div>
-            <div className={styles.meta_text}>
-              <span className={styles.author_text}>{data.user.name}</span>
-              <span className={styles.date}>{formatDate(data.createdAt)}</span>
+          )}
+          <div className={styles.info_text}>
+            <h1 className={styles.blog_title}>{data.title}</h1>
+            <div className={styles.blog_meta}>
+              <div className={styles.author_img}>
+                <Image
+                  src={data.user.image || "/avatar-placeholder.jpg"}
+                  alt=""
+                  fill
+                  className={styles.avatar}
+                />
+              </div>
+              <div className={styles.meta_text}>
+                <span className={styles.author_text}>{data.user.name}</span>
+                <span className={styles.date}>
+                  {formatDate(data.createdAt)}
+                </span>
+              </div>
             </div>
           </div>
         </div>
-        {data.img && (
-          <div className={styles.info_img}>
-            <Image src={data.img} alt={`${data.title} banner`} fill className={styles.image} unoptimized />
-          </div>
-        )}
-      </div>
-      <div className={styles.content_section}>
-        <div className={styles.blog_desc}>
-          <div
-            className={styles.blog_desc_text}
-            dangerouslySetInnerHTML={{ __html: data.desc }}
-          />
-          <div className={styles.comment}>
-            <Comments slug={slug}/>
+        <div className={styles.content_section}>
+          <div className={styles.blog_desc}>
+            <div
+              className={styles.blog_desc_text}
+              dangerouslySetInnerHTML={{ __html: data.desc }}
+            />
+            <div className={styles.comment}>
+              <Comments slug={slug} />
+            </div>
           </div>
         </div>
-        <Suspense fallback={null}>
-          <Menu />
-        </Suspense>
       </div>
+      <Suspense fallback={null}>
+        <Menu />
+      </Suspense>
     </>
   );
 };
 const BlogDetailPage = ({ params }: BlogDetailPageProps) => {
   return (
-    <div className={styles.container}>
-      <Suspense fallback={<PageLoader />}>
+    <Suspense fallback={<PageLoader />}>
+      <div className={styles.container}>
         <BlogDetailContent params={params} />
-      </Suspense>
-    </div>
+      </div>
+    </Suspense>
   );
 };
 
