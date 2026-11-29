@@ -1,5 +1,6 @@
 .info_section {
   display: flex;
+  margin-bottom: 50px;
 }
 
 .info_text {

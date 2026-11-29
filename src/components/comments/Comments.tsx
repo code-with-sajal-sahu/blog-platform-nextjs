@@ -25,9 +25,8 @@ const Comments = ({ slug }: CommentsProps) => {
   const { status } = useSession();
   const [input, setInput] = useState("");
   const queryClient = useQueryClient();
-  const { data, isLoading } = useQuery({
+  const { data = [], isLoading } = useQuery({
     queryKey: ["blogs", slug, "comments"],
-    initialData: [],
     queryFn: async () => await fetchComments(slug),
     staleTime: 30_000
   });
