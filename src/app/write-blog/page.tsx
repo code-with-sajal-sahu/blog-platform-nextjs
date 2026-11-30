@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
-import styles from "./writeBlog.module.css";
+import type { SyntheticEvent } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import PageLoader from "@/components/pageLoader/PageLoader";
 import { useQuery } from "@tanstack/react-query";
+import PageLoader from "@/components/pageLoader/PageLoader";
+import ContentEditor from "@/components/mdxEditor/ContentEditor";
+import styles from "./writeBlog.module.css";
 
 interface CategoryOption {
   id: string;
@@ -57,7 +58,7 @@ const WriteBlogPage = () => {
     title.trim() && content.trim() && category && !isPublishing;
 
 
-  const handlePublish = async (event: FormEvent<HTMLFormElement>) => {
+  const handlePublish = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!canPublish) return;
 
@@ -70,7 +71,7 @@ const WriteBlogPage = () => {
       formData.set("category", category)
       if(bannerFile){
         formData.set("file", bannerFile)
-      }
+      } 
       const response = await fetch("/api/posts", {
         method: "POST",
         body: formData
@@ -84,7 +85,7 @@ const WriteBlogPage = () => {
         );
       }
       resetFormValues();
-      setIsPublishing(false);
+      setIsPublishing(false);      
       router.push("/blog");
     } catch (error) {
       setPublishError(
@@ -151,9 +152,9 @@ const WriteBlogPage = () => {
           <div className={styles.divider} />
 
           <span className={styles.fieldLabel}>
-            BANNER IMAGE 
+            BANNER IMAGE
             {/* <span className={styles.optionalLabel}>OPTIONAL</span> */}
-          </span>
+            </span>
           <label className={styles.filePicker} htmlFor="post-banner">
             <span className={styles.fileIcon} aria-hidden="true">
               ↑
@@ -209,21 +210,14 @@ const WriteBlogPage = () => {
 
           <div className={styles.divider} />
 
-          <label className={styles.fieldLabel} htmlFor="post-content">
+          <label className={styles.fieldLabel}>
             YOUR STORY
           </label>
-          <textarea
-            id="post-content"
-            className={styles.contentInput}
-            placeholder="Start writing your story here..."
-            value={content}
-            onChange={(event) => setContent(event.target.value)}
-            required
-          />
+          <ContentEditor value={content} onChange={setContent}/>
           <div className={styles.contentMeta}>
             {content.trim()
               ? `${content.trim().split(/\s+/).length} words`
-              : "Your story will appear just as you write it."}
+              : ""}
           </div>
         </section>
 

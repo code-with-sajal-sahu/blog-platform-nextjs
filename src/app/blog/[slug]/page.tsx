@@ -7,6 +7,7 @@ import PageLoader from "@/components/pageLoader/PageLoader";
 import { Post } from "@/types/post";
 import { SinglePostResponse } from "@/types/api";
 import { formatDate } from "../../../../lib/utils";
+import RenderEditorContent from "@/components/mdxEditor/RenderEditorContent";
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -68,10 +69,7 @@ const BlogDetailContent = async ({ params }: BlogDetailContentProps) => {
         </div>
         <div className={styles.content_section}>
           <div className={styles.blog_desc}>
-            <div
-              className={styles.blog_desc_text}
-              dangerouslySetInnerHTML={{ __html: data.desc }}
-            />
+              <RenderEditorContent content={data.desc} />
             <div className={styles.comment}>
               <Comments slug={slug} />
             </div>
