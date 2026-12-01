@@ -35,7 +35,7 @@ const CardList = async ({ page, category, pagination = true, section }: PostList
       {section === "Home" && (
         <h1 className={styles.title}>Recent Posts</h1>
       )}
-      {data.posts.length ? (
+      {data?.posts?.length ? (
         <>
           <div className={styles.posts}>
             {data.posts.map((item) => (

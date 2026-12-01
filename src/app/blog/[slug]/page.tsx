@@ -8,6 +8,7 @@ import { Post } from "@/types/post";
 import { SinglePostResponse } from "@/types/api";
 import { formatDate } from "../../../../lib/utils";
 import RenderEditorContent from "@/components/mdxEditor/RenderEditorContent";
+import {cacheLife} from "next/cache"
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -18,6 +19,8 @@ interface BlogDetailContentProps {
 }
 
 const getData = async (slug: string): Promise<Post> => {
+  "use cache";
+  cacheLife("hours");  
   const resp = await fetch(
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/posts/${slug}`,
   );
