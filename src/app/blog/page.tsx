@@ -3,7 +3,7 @@ import styles from "./blog.module.css";
 import Menu from "@/components/menu/Menu";
 import { Suspense } from "react";
 import PageLoader from "@/components/pageLoader/PageLoader";
-
+import {cacheLife} from "next/cache"
 interface BlogPageProps {
   searchParams: Promise<{ page?: string, category?: string }>;
 }
@@ -13,6 +13,8 @@ interface BlogContentProps {
 }
 
 const BlogContent = async ({ searchParams }: BlogContentProps) => {
+  "use cache";
+  cacheLife("minutes");
   const { page, category } = await searchParams;
 
   const parsedPage = Number(page);

@@ -79,7 +79,7 @@ model Post {
   slug         String    @unique
   title        String
   desc         String
-  img          String
+  img          String?
   imgPublicId  String?
   views        Int       @default(0)
   categorySlug String

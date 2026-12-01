@@ -5,9 +5,10 @@ import Featured from "@/components/featured/Featured";
 import Menu from "@/components/menu/Menu";
 import PageLoader from "@/components/pageLoader/PageLoader";
 import { Suspense } from "react";
-
+import {cacheLife} from "next/cache"
 const HomeContent = async () => {
-
+  "use cache";
+  cacheLife("minutes");
   return (
     <>
       <Featured />
