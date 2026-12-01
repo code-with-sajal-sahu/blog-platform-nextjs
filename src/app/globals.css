@@ -8,6 +8,11 @@
   --icon-btn-filter: brightness(0) saturate(100%);
   --logo-text-color: #c1206f;
   --disabled: #828384;
+
+  --foreground: #171717;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --border: #e5e7eb;  
 }
 
 html.dark {
@@ -16,6 +21,11 @@ html.dark {
   --soft-background: #1e293b;
   --soft-text: #94a3b8;
   --icon-btn-filter: brightness(0) saturate(100%) invert(100%) sepia(15%) saturate(7387%) hue-rotate(292deg) brightness(128%) contrast(112%);
+
+  --foreground: #ededed;
+  --muted: #26263d;
+  --muted-foreground: #a3a3a3;
+  --border: #404040;
 }
 
 *{
