@@ -1,48 +1,167 @@
-.container{
-    
+.link {
+    color: inherit;
 }
 
-.logout_link{
+.profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.avatarButton {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text);
+    background: var(--soft-background);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.avatarButton:hover,
+.avatarButton[aria-expanded="true"] {
+    border-color: var(--logo-text-color);
+    background: var(--muted);
+}
+
+.avatarButton:focus-visible,
+.burger:focus-visible {
+    outline: 2px solid var(--logo-text-color);
+    outline-offset: 3px;
+}
+
+.avatarIcon {
+    width: 23px;
+    height: 23px;
+    fill: currentColor;
+}
+
+.avatarImage {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profileMenu {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 12px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    width: 230px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    background: var(--background);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+    font-size: 15px;
+}
+
+.userDetails div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    /* padding: 10px 12px; */
+    overflow: hidden;
+}
+
+.userName {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.userEmail {
+    overflow: hidden;
+    color: var(--soft-text);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menuDivider {
+    height: 1px;
+    margin: 4px 0;
+    background: var(--border);
+}
+
+.profileMenu a,
+.logoutButton {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 7px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    text-align: left;
     cursor: pointer;
 }
 
-.burger{
+.profileMenu a:hover,
+.logoutButton:hover {
+    background: var(--soft-background);
+}
+
+.burger {
     display: none;
     flex-direction: column;
     justify-content: space-around;
     width: 24px;
     height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
 }
 
-.bar{
+.bar {
     width: 100%;
     height: 3px;
-    background-color: var(--text);
     border-radius: 2px;
+    background-color: var(--text);
 }
 
-.mobile_menu{
+.mobileMenu {
     position: absolute;
     top: 100px;
     left: 0;
-    background-color: var(--background);
-    height: calc(100vh - 100px);
-    width: 100%;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
+    width: 100%;
+    height: calc(100vh - 100px);
+    color: var(--text);
+    background-color: var(--background);
     font-size: 24px;
-    z-index: 1;
-    /* padding: 0 40px; */
 }
 
-@media screen and (max-width: 640px){
-    .burger{
+.mobileLogout {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 640px) {
+    .burger {
         display: flex;
     }
-    .link{
+
+    .link {
         display: none;
     }
 }
