@@ -1,9 +1,11 @@
 .mdx-editor-root {
   min-height: 420px;
-  color: var(--text);
+  /* color: var(--text); */
   background: var(--background);
   font-family: var(--font-inter), sans-serif;
   font-size: 16px;
+  border: 1px solid color-mix(in srgb, var(--soft-text) 17%, transparent);  
+  border-radius: 8px;
 }
 .mdx-editor-root [contenteditable="true"] {
   min-height: 360px;
@@ -13,20 +15,171 @@
 }
 .mdx-editor-root .mdxeditor-toolbar {
   flex-wrap: wrap;
-  /* border-bottom: 1px solid color-mix(in srgb, var(--soft-text) 20%, transparent); */
-}
-.mdx-editor-root .mdxeditor-toolbar select{
-  color: #000;
+  border-bottom: 1px solid color-mix(in srgb, var(--soft-text) 20%, transparent);
+  border-radius: 8px 8px 0 0;
+  background-color: var(--background);
+  color: var(--text);
 }
 
-/* .mdx-editor-root .mdxeditor-toolbar svg{
+.mdx-editor-root .mdxeditor-toolbar button[aria-label="Block type"],
+.mdx-editor-root .mdxeditor-root-contenteditable button[aria-label="Language"]{
+  background-color: var(--background);
+  border: 1px solid color-mix(in srgb, var(--soft-text) 17%, transparent);
+}
+.mdx-editor-root .mdxeditor-toolbar button[aria-label="Block type"]:hover,
+.mdx-editor-root .mdxeditor-root-contenteditable button[aria-label="Language"]:hover{
+  background-color: var(--background);
+}
+
+.mdx-editor-root .mdxeditor-toolbar button svg{
   color: var(--text);
-} */
+}
+.mdx-editor-root .mdxeditor-toolbar button[data-disabled] svg{
+  color: #b9bbc6;
+}
+.mdx-editor-root .mdxeditor-toolbar button:hover,
+.mdx-editor-root .mdxeditor-toolbar button[data-state="on"]{
+  background-color: var(--texteditor-btn-hover);
+}
 
 .mdx-editor-root .cm-editor {
   font-family: var(--font-jetbrains), monospace;
+  background-color: var(--background);
 }
 
+.mdx-editor-root .mdxeditor-root-contenteditable{
+  min-height: 380px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+/* Headings */
+.mdx-editor-root .mdxeditor-root-contenteditable h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 2.5rem;
+}
+
+.mdx-editor-root .mdxeditor-root-contenteditable h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+}
+
+.mdx-editor-root .mdxeditor-root-contenteditable h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2rem;
+}
+
+.mdx-editor-root .mdxeditor-root-contenteditable h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Paragraphs */
+/* .mdx-editor-root .mdxeditor-root-contenteditable p {
+  margin: 1.25rem 0;
+} */
+
+/* Lists */
+.mdx-editor-root .mdxeditor-root-contenteditable ul {
+  list-style: disc;
+  padding-left: 1.75rem;
+}
+
+.mdx-editor-root .mdxeditor-root-contenteditable ol {
+  list-style: decimal;
+  padding-left: 1.75rem;
+}
+
+.mdx-editor-root .mdxeditor-root-contenteditable li {
+  margin: 0.5rem 0;
+}
+
+/* Image dialog popup */
+.mdxeditor-popup-container {
+  --baseBorder: var(--border);
+}
+
+/* Dialog container */
+.mdxeditor-popup-container [role="dialog"] {
+  background-color: var(--background);
+  border: 1px solid var(--baseBorder);
+  color: var(--text);
+  border-radius: 12px;
+}
+
+
+.mdxeditor-popup-container>div:first-child{
+  /* background: #00000080; */
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.mdxeditor-popup-container>div:nth-child(2){
+    display: flex;
+    flex-direction: column;
+    /* background-color: var(--background);
+    color: var(--text); */
+}
+
+.mdxeditor-popup-container fieldset>div{
+  padding-bottom: 15px;
+}
+.mdxeditor-popup-container form input{
+  background-color: var(--background);
+  color: var(--text);
+}
+
+/* File input */
+.mdxeditor-popup-container input[type="file"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px;
+  border: 1px dashed color-mix(in srgb, var(--soft-text) 45%, transparent);
+  border-radius: 8px;
+  background: var(--soft-background);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+/* .mdxeditor-popup-container input[type="file"]:hover {
+  border-color: var(--logo-text-color);
+}
+
+.mdxeditor-popup-container input[type="file"]:focus-visible {
+  outline: 2px solid var(--logo-text-color);
+  outline-offset: 2px;
+} */
+
+/* .dark .mdxeditor-popup-container input[type="file"] {
+  background: #27272a;
+  color: #fafafa;
+  border-color: #52525b;
+} */
+
+/* File input button */
+.mdxeditor-popup-container input[type="file"]::file-selector-button {
+  background: var(--texteditor-btn-hover);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--soft-text) 25%, transparent);
+  border-radius: 6px;
+  padding: 7px 12px;
+  margin-right: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mdxeditor-popup-container input[type="file"]::file-selector-button:hover {
+  background: color-mix(in srgb, var(--logo-text-color) 12%, var(--texteditor-btn-hover));
+  border-color: var(--logo-text-color);
+}
 
 /* RenderEditorContent css */
 .editor-content {
