@@ -13,6 +13,7 @@
   --muted: #f3f4f6;
   --muted-foreground: #6b7280;
   --border: #e5e7eb;  
+  --texteditor-btn-hover: #e0e1e6;
 }
 
 html.dark {
@@ -26,6 +27,7 @@ html.dark {
   --muted: #26263d;
   --muted-foreground: #a3a3a3;
   --border: #404040;
+  --texteditor-btn-hover: #717171;
 }
 
 *{
