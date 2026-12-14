@@ -32,6 +32,7 @@ const WriteBlogPage = () => {
   const [content, setContent] = useState("");
   const [bannerFile, setBannerFile] = useState<File | null>(null);
   const [bannerPreview, setBannerPreview] = useState("");
+  const [bannerError, setBannerError] = useState("");
   const [publishError, setPublishError] = useState("");
   const [isPublishing, setIsPublishing] = useState(false);
   const {
@@ -120,7 +121,7 @@ const WriteBlogPage = () => {
     <main className={styles.page}>
       <header className={styles.pageHeader}>
         <div>
-          <p className={styles.eyebrow}>YOUR NEXT STORY STARTS HERE</p>
+          <p className={styles.eyebrow}>YOUR NEXT BLOG STARTS HERE</p>
           <h1 className={styles.pageTitle}>Write a blog</h1>
           <p className={styles.pageIntro}>
             Shape your thoughts into something worth sharing.
@@ -138,14 +139,14 @@ const WriteBlogPage = () => {
             id="post-title"
             className={styles.titleInput}
             type="text"
-            placeholder="Give your story a title..."
+            placeholder="Give your blog a title..."
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             maxLength={120}
             required
           />
           <div className={styles.titleMeta}>
-            <span>A clear title helps readers find your story.</span>
+            <span>A clear title helps readers find your blog.</span>
             <span>{title.length}/120</span>
           </div>
 
@@ -183,16 +184,20 @@ const WriteBlogPage = () => {
               const file = event.target.files?.[0];
               if (!file) return;
               if (file.size > 3 * 1024 * 1024) {
-                setPublishError("Please choose an image smaller than 3 MB.");
+                setBannerError("Please choose an image smaller than 3 MB.");
+                event.target.value = "";
+                return;
+              }else if (!["image/png", "image/jpeg", "image/gif", "image/webp"].includes(file.type)) {
+                setBannerError("Please choose a PNG, JPG, GIF or WebP image.");
                 event.target.value = "";
                 return;
               }
-              setPublishError("");
+              setBannerError("");
               setBannerFile(file);
             }}
           />
-          <p className={styles.bannerHint}>
-            A wide image works best as your blog banner.
+          <p className={bannerError ? styles.bannerError : styles.bannerHint}>
+            {bannerError || "A wide image works best as your blog banner."}
           </p>
           {bannerPreview && (
             <div className={styles.bannerPreview}>
@@ -210,10 +215,10 @@ const WriteBlogPage = () => {
 
           <div className={styles.divider} />
 
-          <label className={styles.fieldLabel}>
-            YOUR STORY
-          </label>
-          <ContentEditor value={content} onChange={setContent}/>
+          {/* <label className={styles.fieldLabel}>
+            YOUR BLOG
+          </label> */}
+          <ContentEditor value={content} onChange={setContent} placeholder="Write your blog content here..."/>
           <div className={styles.contentMeta}>
             {content.trim()
               ? `${content.trim().split(/\s+/).length} words`

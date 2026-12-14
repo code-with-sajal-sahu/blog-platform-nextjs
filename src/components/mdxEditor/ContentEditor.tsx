@@ -15,7 +15,8 @@ const EditorMain = dynamic(
 interface ContentEditorProps {
   value: string;
   onChange: (markdown: string) => void;
+  placeholder?: string;
 }
-export default function ContentEditor({value, onChange} : ContentEditorProps) {
-  return <EditorMain  markdown={value} onChange={onChange}/>;
+export default function ContentEditor({value, onChange, placeholder} : ContentEditorProps) {
+  return <EditorMain  markdown={value} onChange={onChange} placeholder={placeholder}/>;
 }

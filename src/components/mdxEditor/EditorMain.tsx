@@ -53,12 +53,14 @@ const languages = {
 interface EditorMainProps {
   markdown: string;
   onChange: (markdown: string) => void;
+  placeholder?: string;
 }
 
-export default function EditorMain({ markdown, onChange }: EditorMainProps) {
+export default function EditorMain({ markdown, onChange, placeholder }: EditorMainProps) {
   return (
     <MDXEditor
       className="mdx-editor-root"
+      placeholder={placeholder}
       markdown={markdown}
       onChange={onChange}
       contentEditableClassName="article-editor-content"
