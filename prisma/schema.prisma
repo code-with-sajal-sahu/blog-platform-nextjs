@@ -15,6 +15,15 @@ model User {
   email         String   @unique
   emailVerified DateTime?
   image         String?
+  userName      String   @unique
+
+  websiteUrl String?
+  location String?
+  bio String?
+  skills String[]
+  currentlyLearning String?
+  availableFor String[]
+  workingOn String?
 
   accounts Account[]
   sessions Session[]

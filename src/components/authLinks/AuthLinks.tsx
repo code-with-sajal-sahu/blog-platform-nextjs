@@ -12,8 +12,6 @@ const AuthLinks = () => {
   const profileRef = useRef<HTMLDivElement>(null);
   const { data: session, status } = useSession();
   const isAuthenticated = status === "authenticated";
-  const userName = session?.user?.name || "User";
-  const userEmail = session?.user?.email || "";
   useEffect(() => {
     document.body.classList.toggle("drawer-open", open);
     return () => document.body.classList.remove("drawer-open");
@@ -63,10 +61,10 @@ const AuthLinks = () => {
           </button>
           {profileOpen && (
             <div className={styles.profileMenu} role="menu">
-              <Link href="/profile" className={styles.userDetails}>
+              <Link href={`/${session?.user?.userName}`} className={styles.userDetails}>
               <div>
-                <span className={styles.userName}>{userName}</span>
-                {userEmail && <span className={styles.userEmail}>{userEmail}</span>}
+                <span className={styles.userName}>{session?.user?.name || "User"}</span>
+                <span className={styles.userEmail}>{session?.user?.userName}</span>
               </div>
               </Link>
               <div className={styles.menuDivider} />
