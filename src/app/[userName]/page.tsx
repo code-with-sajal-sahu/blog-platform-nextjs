@@ -7,6 +7,7 @@ import { cacheLife } from "next/cache";
 import { UserDetailsResponse } from "@/types/api";
 import { Suspense } from "react";
 import PageLoader from "@/components/pageLoader/PageLoader";
+import { Post } from "@/types/post";
 
 interface UserProfilePageProps {
   params: Promise<{ userName: string }>;
@@ -45,7 +46,7 @@ const UserProfileContent = async ({ params }: UserProfileContentProps) => {
   const { userName } = await params;
   const user = await getData(userName);
 
-  const posts = [];
+  const posts: Post[] = [];
 
   return (
     <main className={styles.page}>
