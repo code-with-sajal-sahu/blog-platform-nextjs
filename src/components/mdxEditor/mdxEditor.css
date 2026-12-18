@@ -181,6 +181,17 @@
   border-color: var(--logo-text-color);
 }
 
+.mdxeditor-popup-container button[aria-label="Edit link URL"], 
+.mdxeditor-popup-container button[aria-label="Copy to clipboard"], 
+.mdxeditor-popup-container button[aria-label="Remove link"] {
+  color: var(--text);
+}
+.mdxeditor-popup-container button[aria-label="Edit link URL"]:hover, 
+.mdxeditor-popup-container button[aria-label="Copy to clipboard"]:hover, 
+.mdxeditor-popup-container button[aria-label="Remove link"]:hover {
+  background-color: var(--texteditor-btn-hover);
+}
+
 /* RenderEditorContent css */
 .editor-content {
   font-size: 1.125rem;
