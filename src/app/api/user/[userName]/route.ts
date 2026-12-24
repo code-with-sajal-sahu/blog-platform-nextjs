@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { prisma } from "../../../../../lib/prisma";
+import { prisma } from "@/lib/prisma";
 
 export const GET = async (_req: NextRequest, { params }: { params: Promise<{ userName: string }> }) => {
   const {userName} = await params;
@@ -13,7 +13,6 @@ export const GET = async (_req: NextRequest, { params }: { params: Promise<{ use
         createdAt: true,
       }
     });
-    console.log(data)
     if(!data){
       return NextResponse.json({ error: "User not found" }, { status: 400 });
     }

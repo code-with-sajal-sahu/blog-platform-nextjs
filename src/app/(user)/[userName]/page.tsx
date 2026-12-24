@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate } from "../../../lib/utils";
+import { formatDate } from "@/lib/utils";
 import styles from "./profile.module.css";
 import { User } from "@/types/user";
 import { cacheLife } from "next/cache";
@@ -8,6 +8,7 @@ import { UserDetailsResponse } from "@/types/api";
 import { Suspense } from "react";
 import PageLoader from "@/components/pageLoader/PageLoader";
 import { Post } from "@/types/post";
+import { notFound } from "next/navigation";
 
 interface UserProfilePageProps {
   params: Promise<{ userName: string }>;
@@ -34,7 +35,11 @@ const getData = async (userName: string): Promise<User> => {
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${userName}`,
   );
   if (!resp.ok) {
-    throw new Error("Failed");
+    if(resp.status === 400){
+      return notFound();
+    }else{
+      throw new Error("Failed");
+    }
   }
   const data: UserDetailsResponse = await resp.json();
 
@@ -61,8 +66,6 @@ const UserProfileContent = async ({ params }: UserProfileContentProps) => {
             className={styles.banner_image}
           />
           <div className={styles.banner_shade} />
-          <span className={styles.banner_label}>CREATOR PROFILE</span>
-          <span className={styles.banner_caption}>A little more about the person behind the stories.</span>
         </div>
 
         <div className={styles.identity}>
@@ -95,7 +98,6 @@ const UserProfileContent = async ({ params }: UserProfileContentProps) => {
             <Link href="/settings" className={styles.edit_button}>
               <span aria-hidden="true">✎</span> Edit profile
             </Link>
-            <span className={styles.edit_hint}>Make this space yours</span>
           </div>
         </div>
 
@@ -177,7 +179,6 @@ const UserProfileContent = async ({ params }: UserProfileContentProps) => {
           </section>
 
           <section className={styles.learning_card} aria-labelledby="learning-title">
-            <span className={styles.learning_icon} aria-hidden="true">↗</span>
             <span className={styles.section_kicker}>ALWAYS A STUDENT</span>
             <h2 className={styles.side_title} id="learning-title">Currently learning</h2>
             <div className={styles.chips}>{learning.map((item) => <span className={styles.learning_chip} key={item}>{item}</span>)}</div>

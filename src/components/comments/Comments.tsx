@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CommentsResponse } from "@/types/api";
-import { formatDate } from "../../../lib/utils";
+import { formatDate } from "@/lib/utils";
 import { useState } from "react";
 
 const fetchComments = async (postSlug: string) => {
