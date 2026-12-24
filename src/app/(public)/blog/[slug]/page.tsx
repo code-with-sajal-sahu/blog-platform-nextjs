@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import PageLoader from "@/components/pageLoader/PageLoader";
 import { Post } from "@/types/post";
 import { SinglePostResponse } from "@/types/api";
-import { formatDate } from "../../../../lib/utils";
+import { formatDate } from "@/lib/utils";
 import RenderEditorContent from "@/components/mdxEditor/RenderEditorContent";
 import {cacheLife} from "next/cache"
 

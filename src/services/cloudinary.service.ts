@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import cloudinary from "../../lib/cloudinary";
+import cloudinary from "@/lib/cloudinary";
 import { fileTypeFromBuffer } from "file-type";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;

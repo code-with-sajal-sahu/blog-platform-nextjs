@@ -2,7 +2,7 @@ import Image from "next/image";
 import styles from "./card.module.css";
 import Link from "next/link";
 import { Post } from "@/types/post";
-import { formatDate } from "../../../lib/utils";
+import { formatDate } from "@/lib/utils";
 
 interface CardProps {
   data: Post;

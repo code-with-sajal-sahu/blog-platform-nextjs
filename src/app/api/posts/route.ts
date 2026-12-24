@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { prisma } from "../../../../lib/prisma";
+import { prisma } from "@/lib/prisma";
 import { Category, Prisma } from "@prisma/client";
 import { auth } from "../../../../auth";
-import { generateSlug } from "../../../../lib/utils";
+import { generateSlug } from "@/lib/utils";
 import { deleteImage, UploadError, uploadImage } from "@/services/cloudinary.service";
 
 export const GET = async (req: NextRequest) => {
