@@ -21,7 +21,10 @@ const AuthLinks = () => {
     if (!profileOpen) return;
 
     const closeOnOutsideClick = (event: MouseEvent) => {
-      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target as Node)
+      ) {
         setProfileOpen(false);
       }
     };
@@ -51,26 +54,64 @@ const AuthLinks = () => {
             aria-expanded={profileOpen}
             onClick={() => setProfileOpen((isOpen) => !isOpen)}
           >
-             {session?.user?.image ? (
-              <Image src={session.user.image} alt="" className={styles.avatarImage} width={25} height={25} />
+            {session?.user?.image ? (
+              <Image
+                src={session.user.image}
+                alt=""
+                className={styles.avatarImage}
+                width={25}
+                height={25}
+              />
             ) : (
-              <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.avatarIcon}>
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className={styles.avatarIcon}
+              >
                 <path d="M12 12a4.25 4.25 0 1 0 0-8.5A4.25 4.25 0 0 0 12 12Zm0 2c-4.2 0-7.5 2.15-7.5 4.8V21h15v-2.2c0-2.65-3.3-4.8-7.5-4.8Z" />
               </svg>
             )}
           </button>
           {profileOpen && (
             <div className={styles.profileMenu} role="menu">
-              <Link href={`/${session?.user?.userName}`} className={styles.userDetails}>
-              <div>
-                <span className={styles.userName}>{session?.user?.name || "User"}</span>
-                <span className={styles.userEmail}>{session?.user?.userName}</span>
-              </div>
+              <Link
+                href={`/${session?.user?.userName}`}
+                className={styles.userDetails}
+                onClick={() => {
+                  setProfileOpen(false);
+                }}
+              >
+                <div>
+                  <span className={styles.userName}>
+                    {session?.user?.name || "User"}
+                  </span>
+                  <span className={styles.userEmail}>
+                    {session?.user?.userName}
+                  </span>
+                </div>
               </Link>
               <div className={styles.menuDivider} />
-              <Link href="/dashboard" role="menuitem" onClick={() => setProfileOpen(false)}>Dashboard</Link>
-              <Link href="/write-blog" role="menuitem" onClick={() => setProfileOpen(false)}>Write Blog</Link>
-              <Link href="/settings" role="menuitem" onClick={() => setProfileOpen(false)}>Settings</Link>
+              <Link
+                href="/dashboard"
+                role="menuitem"
+                onClick={() => setProfileOpen(false)}
+              >
+                Dashboard
+              </Link>
+              <Link
+                href="/write-blog"
+                role="menuitem"
+                onClick={() => setProfileOpen(false)}
+              >
+                Write Blog
+              </Link>
+              <Link
+                href="/settings"
+                role="menuitem"
+                onClick={() => setProfileOpen(false)}
+              >
+                Settings
+              </Link>
               <div className={styles.menuDivider} />
               <button
                 type="button"
@@ -84,7 +125,9 @@ const AuthLinks = () => {
           )}
         </div>
       ) : (
-        <Link href="/login" className={styles.link}>Login</Link>
+        <Link href="/login" className={styles.link}>
+          Login
+        </Link>
       )}
       <button
         type="button"
@@ -99,11 +142,19 @@ const AuthLinks = () => {
       </button>
       {open && (
         <nav className={styles.mobileMenu} aria-label="Mobile navigation">
-          <Link href="/" onClick={closeMobileMenu}>Home</Link>
-          <Link href="/blog" onClick={closeMobileMenu}>Blogs</Link>
-          <Link href="/about" onClick={closeMobileMenu}>About</Link>
-          {!isAuthenticated &&(
-            <Link href="/login" onClick={closeMobileMenu}>Login</Link>
+          <Link href="/" onClick={closeMobileMenu}>
+            Home
+          </Link>
+          <Link href="/blog" onClick={closeMobileMenu}>
+            Blogs
+          </Link>
+          <Link href="/about" onClick={closeMobileMenu}>
+            About
+          </Link>
+          {!isAuthenticated && (
+            <Link href="/login" onClick={closeMobileMenu}>
+              Login
+            </Link>
           )}
         </nav>
       )}
