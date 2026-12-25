@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./settings.module.css";
 import ProfileSettings from "./profile-settings/ProfileSettings";
+import { Suspense } from "react";
+import PageLoader from "@/components/pageLoader/PageLoader";
 
 const tabs = [
   { label: "Profile", slug: "profile" },
@@ -12,8 +14,11 @@ const tabs = [
 interface SettingsPageProps {
   params: Promise<{ tab?: string[] }>;
 }
+interface SettingsContentProps {
+  params: Promise<{ tab?: string[] }>;
+}
 
-export default async function SettingsPage({ params }: SettingsPageProps) {
+const SettingsContent = async ({ params }: SettingsContentProps) => {
   const { tab: segments } = await params;
 
   if (segments && segments.length !== 1) notFound();
@@ -23,7 +28,7 @@ export default async function SettingsPage({ params }: SettingsPageProps) {
   if (!currentTab) notFound();
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.pageHeader}>
         <div>
           <p className={styles.eyebrow}>YOUR SPACE</p>
@@ -56,6 +61,16 @@ export default async function SettingsPage({ params }: SettingsPageProps) {
           <p>This section is ready for its settings.</p>
         </section>
       )}
-    </main>
+    </div>
   );
-}
+};
+
+const SettingsPage = ({ params }: SettingsPageProps) => {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <SettingsContent params={params} />
+    </Suspense>
+  );
+};
+
+export default SettingsPage;
