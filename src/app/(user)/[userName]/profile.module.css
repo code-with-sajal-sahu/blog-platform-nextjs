@@ -12,6 +12,9 @@
   background: var(--background);
   box-shadow: 0 10px 35px rgb(30 41 59 / 4%);
 }
+.profile_card{
+  margin-bottom: 28px;
+}
 
 .banner {
   position: relative;
@@ -308,10 +311,10 @@
 
 .profile_grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr);
   align-items: start;
   gap: 28px;
-  margin-top: 48px;
+  /* margin-top: 48px; */
 }
 
 .main_column,
@@ -362,7 +365,7 @@
 .stories {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
+  /* border-top: 1px solid var(--border); */
 }
 
 .story {
@@ -370,14 +373,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 190px;
   gap: 22px;
-  padding: 23px 35px 23px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 23px 0;
+  /* border-bottom: 1px solid var(--border); */
   transition: background 160ms ease;
 }
 
-.story:hover {
+/* .story:hover {
   background: color-mix(in srgb, var(--muted) 40%, transparent);
-}
+} */
 
 .story_copy {
   min-width: 0;
@@ -547,11 +550,23 @@
 .contact_link {
   padding-top: 15px;
   border-top: 1px solid var(--border);
+  width: 100%;
+}
+
+.mobile_bio{
+  display: none;
+  margin-bottom: 28px;
 }
 
 @media (max-width: 900px) {
+  .mobile_bio{
+    display: block;
+  }
+  .desktop_bio{
+    display: none;
+  }
   .profile_grid {
-    grid-template-columns: minmax(0, 1.3fr) minmax(230px, 0.8fr);
+    grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.3fr);
     gap: 20px;
   }
 
@@ -583,6 +598,9 @@
 }
 
 @media (max-width: 700px) {
+  .profile_card, .mobile_bio{
+    margin-bottom: 14px;
+  }
   .page {
     margin-top: 10px;
     margin-bottom: 60px;
@@ -645,7 +663,7 @@
 
   .profile_grid {
     grid-template-columns: 1fr;
-    margin-top: 36px;
+    /* margin-top: 36px; */
   }
 
   .sidebar {

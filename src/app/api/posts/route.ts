@@ -3,12 +3,17 @@ import { prisma } from "@/lib/prisma";
 import { Category, Prisma } from "@prisma/client";
 import { auth } from "../../../../auth";
 import { generateSlug } from "@/lib/utils";
-import { deleteImage, UploadError, uploadImage } from "@/services/cloudinary.service";
+import {
+  deleteImage,
+  UploadError,
+  uploadImage,
+} from "@/services/cloudinary.service";
 
 export const GET = async (req: NextRequest) => {
   const searchParams = req.nextUrl.searchParams;
   const parsedPage = Number(searchParams.get("page"));
   const catg = searchParams.get("category");
+  const userName = searchParams.get("userName");
   const currentPage =
     Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const DATA_PER_PAGE = 10;
@@ -18,7 +23,8 @@ export const GET = async (req: NextRequest) => {
     skip: DATA_PER_PAGE * (currentPage - 1),
     include: { category: true, user: true },
     where: {
-      ...(!!catg && { categorySlug: catg }),
+      ...(catg && { categorySlug: catg }),
+      ...(userName && { user: { userName } }),
     },
   };
   try {
@@ -29,7 +35,7 @@ export const GET = async (req: NextRequest) => {
     let categoryDetail: Category | null = null;
     if (catg) {
       categoryDetail = await prisma.category.findUnique({
-        where: { slug: "catg" },
+        where: { slug: catg },
       });
     }
     const totalPages = Math.ceil(count / DATA_PER_PAGE);
@@ -41,7 +47,7 @@ export const GET = async (req: NextRequest) => {
     console.error("Get Blogs API Error:", error);
     return NextResponse.json(
       { message: "Something went wrong" },
-      { status: 200 },
+      { status: 500 },
     );
   }
 };
